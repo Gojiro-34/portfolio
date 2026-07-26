@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Ibrahim Asif - Portfolio</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #f4f4f4;
+            --text: #111111;
+            --text-muted: #555555;
+            --accent-red: #d31a1a;
+            --font-display: 'Audiowide', cursive;
+            --font-body: 'Inter', sans-serif;
+            --nav-height: 80px;
+        }
+
+        /* Base & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Layer 1: Irregular dark gradient blobs — creates uneven staining */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9998;
+            background:
+                radial-gradient(ellipse 60% 50% at 10% 15%, rgba(0,0,0,0.07), transparent),
+                radial-gradient(ellipse 45% 55% at 85% 10%, rgba(0,0,0,0.05), transparent),
+                radial-gradient(ellipse 70% 40% at 55% 65%, rgba(0,0,0,0.08), transparent),
+                radial-gradient(ellipse 50% 60% at 15% 80%, rgba(0,0,0,0.04), transparent),
+                radial-gradient(ellipse 55% 45% at 90% 85%, rgba(0,0,0,0.06), transparent),
+                radial-gradient(ellipse 35% 35% at 40% 30%, rgba(0,0,0,0.03), transparent);
+        }
+
+        /* Layer 2: Noise texture on top with multiply blend — grain is amplified
+           in the darker blob areas and nearly invisible in clean areas */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.18;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            background: rgba(244, 244, 244, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: padding 0.3s ease, background 0.3s ease;
+        }
+        .navbar.scrolled {
+            padding: 0 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--accent-red);
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-red);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        /* Pill Button */
+        .pill-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 2px solid var(--text);
+            border-radius: 50px;
+            color: var(--text);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: transparent;
+        }
+        .pill-btn:hover {
+            background-color: var(--text);
+            color: var(--bg);
+        }
+        .pill-btn.accent {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+        .pill-btn.accent:hover {
+            background-color: var(--accent-red);
+            color: #fff;
+        }
+        .pill-btn-sm {
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            border-width: 1px;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 5%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        #home {
+            flex-direction: row;
+            align-items: stretch; /* Forces children to span full height */
+            justify-content: space-between;
+            padding-top: var(--nav-height);
+            min-height: 100vh; /* Restored full height */
+            position: relative; /* For scroll indicator positioning */
+        }
+        .hero-content {
+            flex: 1;
+            max-width: 800px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .hero-subtitle {
+            font-weight: 600;
+            color: var(--accent-red);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+        .hero-title {
+            font-size: clamp(3.5rem, 6.5vw, 7.5rem);
+            line-height: 1.05;
+            margin-bottom: 1.8rem; /* Increased breathing room */
+            color: var(--text);
+            letter-spacing: -2px;
+            white-space: nowrap;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3.5rem; /* Increased breathing room */
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        
+        .hero-detail-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(0, 0, 0, 0.15);
+            padding-left: 3rem;
+            margin-left: 3rem;
+            max-width: 400px;
+            align-self: stretch; /* Forces border to extend top-to-bottom */
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        .panel-eyebrow {
+            font-weight: 600;
+            color: var(--accent-red);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            font-family: var(--font-body);
+        }
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.2rem; /* Increased to spread panel items out vertically */
+            font-family: var(--font-body);
+            font-size: 0.95rem; /* Slightly larger text */
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+        .detail-accent {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-red);
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+        }
+        .scroll-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            writing-mode: vertical-rl; /* Vertical text */
+            transform: rotate(180deg); /* Reads top to bottom */
+            margin-bottom: 5px;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background-color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-red);
+            animation: slideDown 2s infinite ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        @keyframes slideDown {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* Projects Section */
+        #projects {
+            background-color: #fff;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .project-card {
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 2rem;
+            background: #fff;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-color: var(--text);
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--accent-red);
+            transition: width 0.3s ease;
+        }
+        .project-card:hover::before {
+            width: 100%;
+        }
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .tech-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: var(--text);
+        }
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+        .about-text {
+            flex: 1;
+            max-width: 600px;
+        }
+        .about-bio {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .focus-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .focus-tag {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            border: 1px solid var(--text);
+            padding: 6px 12px;
+            text-transform: uppercase;
+        }
+        
+        .about-detail-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(0, 0, 0, 0.15);
+            padding-left: 3rem;
+            max-width: 400px;
+        }
+
+        /* Skills Section */
+        #skills {
+            background-color: #fff;
+        }
+        .skills-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            width: 100%;
+        }
+        .skill-group h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .skill-tag {
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: 50px;
+            transition: all 0.2s;
+        }
+        .skill-tag:hover {
+            border-color: var(--text);
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        /* Contact Section */
+        #contact {
+            min-height: 60vh;
+            text-align: center;
+            justify-content: center;
+        }
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            #home { flex-direction: column; text-align: left; padding-top: 120px; align-items: flex-start; }
+            .hero-content { margin-bottom: 3rem; }
+            .hero-desc { margin: 0 0 2.5rem; }
+            .hero-detail-panel, .about-detail-panel {
+                border-left: none;
+                border-top: 1px solid rgba(0, 0, 0, 0.15);
+                padding-left: 0;
+                margin-left: 0;
+                padding-top: 2rem;
+                max-width: 100%;
+                width: 100%;
+            }
+            .about-container { flex-direction: column; text-align: left; gap: 2rem; }
+            .focus-tags { justify-content: flex-start; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: rgba(244, 244, 244, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                border-bottom: 1px solid rgba(0,0,0,0.1);
+            }
+            .nav-links.active { transform: translateY(0); }
+            .hero-title { font-size: 2.5rem; }
+            section { padding: 80px 5%; }
+            .contact-links { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="nav-logo">IBRAHIM ASIF</a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content fade-in">
+            <span class="hero-subtitle">Cloud Engineer & Developer</span>
+            <!-- Explicit manual line break as requested -->
+            <h1 class="hero-title">BUILD THE<br>FUTURE</h1>
+            <p class="hero-desc">BS Software Engineering student building cloud-native projects and exploring DevOps, security, and full-stack development.</p>
+            <a href="#projects" class="pill-btn">View Portfolio</a>
+        </div>
+        <div class="hero-detail-panel fade-in delay-2">
+            <div class="panel-eyebrow">At a glance</div>
+            <div class="detail-item"><div class="detail-accent"></div>Focus — Cloud & DevOps</div>
+            <div class="detail-item"><div class="detail-accent"></div>Stack — 12+ Languages & Tools</div>
+            <div class="detail-item"><div class="detail-accent"></div>Status — Open to opportunities</div>
+            <div class="detail-item"><div class="detail-accent"></div>Based In — Pakistan</div>
+        </div>
+        <div class="scroll-indicator fade-in delay-3">
+            <span class="scroll-label">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title fade-in">Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1 -->
+            <div class="project-card fade-in">
+                <h3 class="project-title">AWS Multi-Service Cloud Application</h3>
+                <p class="project-desc">Designed a custom VPC with public/private routing; deployed an EC2-hosted, Dockerized Express app connected to an SSL-enforced RDS MySQL instance, with a GitHub Actions CI/CD pipeline automating builds and deployment.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">AWS EC2</span>
+                    <span class="tech-tag">RDS</span>
+                    <span class="tech-tag">Lambda</span>
+                    <span class="tech-tag">CloudFront</span>
+                    <span class="tech-tag">GitHub Actions</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/Phase2_aws" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card fade-in delay-1">
+                <h3 class="project-title">AWS Infrastructure as Code</h3>
+                <p class="project-desc">Rebuilt a multi-service AWS architecture as code, provisioning 15 resources via Terraform. Wrote idempotent Ansible playbooks to configure EC2 instances and deploy a containerized app with live RDS connectivity.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Terraform</span>
+                    <span class="tech-tag">Ansible</span>
+                    <span class="tech-tag">AWS CloudFormation</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/phase3-iac" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card fade-in delay-2">
+                <h3 class="project-title">Kubernetes Local Cluster Deployment</h3>
+                <p class="project-desc">Deployed a two-tier application (Express + MySQL) to a local Kubernetes cluster, writing Deployment and Service manifests for each component; diagnosed and resolved real cluster issues including image pull failures, TLS timeouts, and misconfigured credentials.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Kubernetes</span>
+                    <span class="tech-tag">minikube</span>
+                    <span class="tech-tag">kubectl</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/Phase4-devops" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card fade-in">
+                <h3 class="project-title">Task Manager — Containerized Full-Stack App</h3>
+                <p class="project-desc">Built a full-stack CRUD app containerized as 3 independent services (frontend, backend, database) with a CORS-enabled Express API, a multi-stage Docker build for React served via Nginx, and a persistent, healthchecked MySQL service.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Express</span>
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">Docker Compose</span>
+                    <span class="tech-tag">Nginx</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/crud-app" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card fade-in delay-1">
+                <h3 class="project-title">DriftSense</h3>
+                <p class="project-desc">Analyzes team messages for conflicts and commitments using an LLM pipeline, with persistent state in Firebase.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Express</span>
+                    <span class="tech-tag">Firebase</span>
+                    <span class="tech-tag">OpenRouter API</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/DriftSense" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://driftsense-op0n.onrender.com" target="_blank" class="pill-btn pill-btn-sm accent"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card fade-in delay-2">
+                <h3 class="project-title">SkyNet ATC System</h3>
+                <p class="project-desc">Air traffic control simulation with real-time scheduling and pathfinding.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">AVL Trees</span>
+                    <span class="tech-tag">Min Heap</span>
+                    <span class="tech-tag">Hash Tables</span>
+                    <span class="tech-tag">Graphs</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/-SkyNet-Air-Traffic-Control-System" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 7 -->
+            <div class="project-card fade-in">
+                <h3 class="project-title">NeuralOS X</h3>
+                <p class="project-desc">Mini OS simulator with multitasking, IPC, and an interactive shell.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">fork/exec</span>
+                    <span class="tech-tag">POSIX</span>
+                    <span class="tech-tag">IPC</span>
+                    <span class="tech-tag">Multithreading</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/NeuralOs" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 8 -->
+            <div class="project-card fade-in delay-1">
+                <h3 class="project-title">Stronghold: Medieval Kingdom Simulator</h3>
+                <p class="project-desc">Turn-based kingdom management simulator with interacting systems for social classes, resources, economy, military, banking, leadership, and random events; includes a full save/load system with score tracking.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">Object-Oriented Programming</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/Stronghold-Medieval-Kingdom-Simulator" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 9 -->
+            <div class="project-card fade-in delay-2">
+                <h3 class="project-title">SteamStats Analyzer</h3>
+                <p class="project-desc">Data analysis and visualization dashboard for Steam games dataset.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Pyodide</span>
+                    <span class="tech-tag">Chart.js</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Statistics</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/SteamStats-Analyzer" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            
+            <!-- Project 10 -->
+            <div class="project-card fade-in">
+                <h3 class="project-title">MegaMall</h3>
+                <p class="project-desc">Multi-vendor e-commerce system with full database design and stored procedures.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Flask</span>
+                    <span class="tech-tag">Oracle 11g XE</span>
+                    <span class="tech-tag">PL/SQL</span>
+                    <span class="tech-tag">BCNF</span>
+                </div>
+            </div>
+
+            <!-- Project 11 -->
+            <div class="project-card fade-in delay-1">
+                <h3 class="project-title">Brick Breaker</h3>
+                <p class="project-desc">Classic brick breaker game built entirely in low-level x86 Assembly.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">x86 Assembly</span>
+                    <span class="tech-tag">NASM</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Gojiro-34/x86-breakout-assembly" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <!-- Project 12 -->
+            <div class="project-card fade-in delay-2">
+                <h3 class="project-title">Discrete Structures Project</h3>
+                <p class="project-desc">Collaborative academic project covering graph theory and logic concepts.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">C++</span>
+                    <span class="tech-tag">Discrete Math</span>
+                    <span class="tech-tag">Graphs</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/ahmad-haseeb129/24F-3040_24F-3025_24F-3070_Discrete-Structures_Project" target="_blank" class="pill-btn pill-btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title fade-in">About Me</h2>
+        <div class="about-container">
+            <div class="about-text fade-in">
+                <p class="about-bio">CS student passionate about cloud, backend, and systems programming. Loves building things from low-level Assembly to cloud-deployed apps.</p>
+                
+                <div class="focus-tags">
+                    <span class="focus-tag">Systems Engineering</span>
+                    <span class="focus-tag">Cloud Architecture</span>
+                    <span class="focus-tag">Backend Development</span>
+                </div>
+            </div>
+            
+            <div class="about-detail-panel fade-in delay-1">
+                <div class="panel-eyebrow">Highlights</div>
+                <div class="detail-item"><div class="detail-accent"></div>Currently — Learning Advanced Cloud Native Patterns</div>
+                <div class="detail-item"><div class="detail-accent"></div>Fun Fact — Built a mini OS simulator in C++</div>
+                <div class="detail-item"><div class="detail-accent"></div>Education — FAST-NUCES, Pakistan</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title fade-in">Skills</h2>
+        <div class="skills-container">
+            <div class="skill-group fade-in">
+                <h3>Languages</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">x86 Assembly</span>
+                    <span class="skill-tag">GDScript</span>
+                </div>
+            </div>
+            
+            <div class="skill-group fade-in">
+                <h3>Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Firebase</span>
+                    <span class="skill-tag">Oracle 11g</span>
+                    <span class="skill-tag">AWS EC2</span>
+                    <span class="skill-tag">AWS S3</span>
+                    <span class="skill-tag">Nginx</span>
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">Godot Engine</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Chart.js</span>
+                </div>
+            </div>
+            
+            <div class="skill-group fade-in">
+                <h3>Concepts</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Data Structures</span>
+                    <span class="skill-tag">Operating Systems</span>
+                    <span class="skill-tag">Databases</span>
+                    <span class="skill-tag">Cloud Computing</span>
+                    <span class="skill-tag">Agile/Scrum</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title fade-in">Get In Touch</h2>
+        <div class="contact-content fade-in">
+            <p class="contact-desc">Ready to build something amazing? Whether it's a new cloud architecture or a systems programming challenge, my inbox is always open.</p>
+            <div class="contact-links">
+                <a href="mailto:asifibrahim256@gmail.com" class="pill-btn accent"><i class="fas fa-envelope"></i> Email</a>
+                <a href="https://www.linkedin.com/in/ibrahim-asif-7a1243357/" target="_blank" class="pill-btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/Gojiro-34" target="_blank" class="pill-btn"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Ibrahim Asif. Built for the future.
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.querySelector('i').classList.remove('fa-times');
+                mobileMenu.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Scroll Animations using IntersectionObserver
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('appear');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Active Nav Link & Sticky Navbar styling
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            // Sticky nav styling
+            if(window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Active link highlighting
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
